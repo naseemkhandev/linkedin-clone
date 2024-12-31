@@ -1,8 +1,10 @@
 import express from "express";
-import { register, login, logout } from "../controllers/auth.controller.js";
+import { login, logout, register } from "../controllers/auth.controller.js";
+import validateSchema from "../middlewares/validateSchema.middleware.js";
+import { registerSchema } from "../validations/auth.validation.js";
 const router = express.Router();
 
-router.post("/register", register);
+router.post("/register", validateSchema(registerSchema), register);
 router.post("/login", login);
 router.post("/logout", logout);
 
