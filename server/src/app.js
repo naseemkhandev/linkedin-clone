@@ -1,9 +1,13 @@
-import express from "express";
-import cors from "cors";
 import cookieParser from "cookie-parser";
+import cors from "cors";
+import express from "express";
 
 // OTHER IMPORTS
 import { config } from "./config/config.js";
+import errorHandler from "./middlewares/error.middleware.js";
+
+// ROUTE IMPORTS
+import authRoutes from "./routes/auth.routes.js";
 
 // Create express app
 const app = express();
@@ -20,5 +24,9 @@ app.use(
 
 // ROUTES
 app.get("/test", (req, res) => res.send("<h1>Server is working 🐳</h1>"));
+app.use("/api/v1/auth", authRoutes);
+
+// ERROR HANDLING
+app.use(errorHandler);
 
 export default app;
