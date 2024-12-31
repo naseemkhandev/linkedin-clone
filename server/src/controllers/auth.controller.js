@@ -21,12 +21,10 @@ export const register = async (req, res, next) => {
     const { password: _, ...user } = newUser._doc;
     const token = generateToken(user, res);
 
-    res
-      .status(201)
-      .json({
-        message: "User registered successfully",
-        data: { ...user, token },
-      });
+    res.status(201).json({
+      message: "User registered successfully",
+      data: { ...user, token },
+    });
   } catch (error) {
     next(error);
   }
@@ -34,7 +32,23 @@ export const register = async (req, res, next) => {
 
 export const login = async (req, res, next) => {
   try {
-    res.status(200).json({ message: "User logged in successfully" });
+    const { email, password } = req.body;
+    const isUserExist = await User.findOne({ email });
+    if (!isUserExist) return next(handleError(400, "Wrong credentials"));
+
+    const isPasswordValid = await bcrypt.compare(
+      password,
+      isUserExist.password
+    );
+    if (!isPasswordValid) return next(handleError(400, "Wrong credentials"));
+
+    const { password: _, ...user } = isUserExist._doc;
+    const token = generateToken(user, res);
+
+    res.status(201).json({
+      message: "User logged in successfully",
+      data: { ...user, token },
+    });
   } catch (error) {
     next(error);
   }
