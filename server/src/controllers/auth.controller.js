@@ -1,8 +1,8 @@
 import bcrypt from "bcrypt";
 
 import User from "../models/user.model.js";
-import handleError from "../utils/handleError.js";
 import generateToken from "../utils/generateToken.js";
+import handleError from "../utils/handleError.js";
 
 export const register = async (req, res, next) => {
   try {
@@ -21,7 +21,7 @@ export const register = async (req, res, next) => {
     const { password: _, ...user } = newUser._doc;
     const token = generateToken(user, res);
 
-    res.status(201).json({
+    return res.status(201).json({
       message: "User registered successfully",
       data: { ...user, token },
     });
@@ -45,7 +45,7 @@ export const login = async (req, res, next) => {
     const { password: _, ...user } = isUserExist._doc;
     const token = generateToken(user, res);
 
-    res.status(201).json({
+    return res.status(201).json({
       message: "User logged in successfully",
       data: { ...user, token },
     });
@@ -56,7 +56,9 @@ export const login = async (req, res, next) => {
 
 export const logout = async (req, res, next) => {
   try {
-    res.status(200).json({ message: "User logged out successfully" });
+    return res.clearCookie("token").status(200).json({
+      message: "User logged out successfully",
+    });
   } catch (error) {
     next(error);
   }
