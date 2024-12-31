@@ -4,7 +4,7 @@ import express from "express";
 
 // OTHER IMPORTS
 import { config } from "./config/config.js";
-import errorHandler from "./middlewares/error.middleware.js";
+import errorHandler from "./middlewares/errorHandler.middleware.js";
 
 // ROUTE IMPORTS
 import authRoutes from "./routes/auth.routes.js";

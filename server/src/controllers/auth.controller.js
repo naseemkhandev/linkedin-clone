@@ -2,6 +2,7 @@ import bcrypt from "bcrypt";
 
 import User from "../models/user.model.js";
 import handleError from "../utils/handleError.js";
+import generateToken from "../utils/generateToken.js";
 
 export const register = async (req, res, next) => {
   try {
@@ -18,10 +19,14 @@ export const register = async (req, res, next) => {
     });
 
     const { password: _, ...user } = newUser._doc;
+    const token = generateToken(user, res);
 
     res
       .status(201)
-      .json({ message: "User registered successfully", data: user });
+      .json({
+        message: "User registered successfully",
+        data: { ...user, token },
+      });
   } catch (error) {
     next(error);
   }
