@@ -2,12 +2,14 @@ import express from "express";
 import {
   getAuthUser,
   getSuggestedConnections,
+  getUserProfile,
 } from "../controllers/user.controller.js";
 import verifyToken from "../middlewares/verifyToken.middleware.js";
 
 const router = express.Router();
 
-router.get("/auth-user", verifyToken, getAuthUser);
+router.get("/user/auth-user", verifyToken, getAuthUser);
 router.get("/suggestions", verifyToken, getSuggestedConnections);
+router.get("/user/:username", verifyToken, getUserProfile);
 
 export default router;
