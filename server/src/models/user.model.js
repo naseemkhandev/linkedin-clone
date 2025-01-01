@@ -30,7 +30,7 @@ const userSchema = new mongoose.Schema(
     },
     headline: {
       type: String,
-      default: "LinkedIn User",
+      default: "Connect Me User",
     },
     location: {
       type: String,

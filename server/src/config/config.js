@@ -7,6 +7,9 @@ const _config = {
   clientUrl: process.env.CLIENT_URL,
   env: process.env.NODE_ENV,
   jwtSecret: process.env.JWT_SECRET,
+  mailtrapToken: process.env.MAILTRAP_TOKEN,
+  mailtrapEmail: process.env.MAILTRAP_EMAIL,
+  mailtrapName: process.env.MAILTRAP_NAME,
 };
 
 export const config = Object.freeze(_config);
