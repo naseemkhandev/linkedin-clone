@@ -60,7 +60,7 @@ export const deletePost = async (req, res, next) => {
 
     if (post.image) {
       const postImageId = post.image.split("/").pop().split(".")[0];
-      await cloudinary.uploader.destroy(postImageId); 
+      await cloudinary.uploader.destroy(postImageId);
     }
 
     await Post.findByIdAndDelete(postId);
@@ -68,6 +68,20 @@ export const deletePost = async (req, res, next) => {
     return res.status(200).json({
       message: "Post has been deleted successfully",
       data: "",
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getSinglePost = async (req, res, next) => {
+  try {
+    const post = await Post.findById(req.body.id);
+    if (!post) return next(handleError(404, "Post not found!"));
+
+    return res.status(200).json({
+      message: "Single Post has been fetched successfully",
+      data: post,
     });
   } catch (error) {
     next(error);
