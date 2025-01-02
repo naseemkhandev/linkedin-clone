@@ -25,3 +25,21 @@ export const createPost = async (req, res, next) => {
     next(error);
   }
 };
+
+export const getFeedPosts = async (req, res, next) => {
+  try {
+    const feedPosts = await Post.find({
+      author: { $in: req.user.connections },
+    })
+      .populate("author", "name username profilePicute headline")
+      .populate("comments.user", "name profilePicute")
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      message: "Feed posts has been fetched successfully",
+      data: feedPosts,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
