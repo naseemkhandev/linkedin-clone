@@ -58,6 +58,11 @@ export const deletePost = async (req, res, next) => {
         handleError(401, "You are not authorized to delete this post")
       );
 
+    if (post.image) {
+      const postImageId = post.image.split("/").pop().split(".")[0];
+      await cloudinary.uploader.destroy(postImageId); 
+    }
+
     await Post.findByIdAndDelete(postId);
 
     return res.status(200).json({
