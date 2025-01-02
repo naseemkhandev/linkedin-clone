@@ -4,6 +4,7 @@ import {
   getFeedPosts,
   deletePost,
   getSinglePost,
+  postComment,
 } from "../controllers/post.controller.js";
 import verifyToken from "../middlewares/verifyToken.middleware.js";
 
@@ -12,6 +13,7 @@ const router = express.Router();
 router.get("/feed", verifyToken, getFeedPosts);
 router.get("/post/single", verifyToken, getSinglePost);
 router.post("/post/create", verifyToken, createPost);
+router.post("/post/comment", verifyToken, postComment);
 router.delete("/post/delete", verifyToken, deletePost);
 
 export default router;

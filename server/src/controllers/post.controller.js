@@ -89,3 +89,23 @@ export const getSinglePost = async (req, res, next) => {
     next(error);
   }
 };
+
+export const postComment = async (req, res, next) => {
+  try {
+    const { id, comment } = req.body;
+
+    const post = await Post.findByIdAndUpdate(
+      id,
+      { $push: { comments: { content: comment, user: req.user._id } } },
+      { new: true }
+    );
+    if (!post) return next(handleError(404, "Post not found!"));
+
+    return res.status(200).json({
+      message: "You Commented on Post has been fetched successfully",
+      data: post,
+    });
+  } catch (error) {
+    next(error);
+  }
+};

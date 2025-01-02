@@ -4,7 +4,7 @@ const postSchema = new mongoose.Schema(
   {
     author: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Post",
+      ref: "User",
       required: true,
     },
     content: {
@@ -17,15 +17,15 @@ const postSchema = new mongoose.Schema(
     likes: [
       {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "Post",
+        ref: "User",
       },
     ],
     comments: [
       {
         content: { type: String },
-        Post: {
+        user: {
           type: mongoose.Schema.Types.ObjectId,
-          ref: "Post",
+          ref: "User",
         },
         createdAt: {
           type: Date,
