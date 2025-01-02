@@ -1,5 +1,6 @@
 import cloudinary from "../config/cloudinary.config.js";
 import Post from "../models/post.model.js";
+import handleError from "../utils/handleError.js";
 
 export const createPost = async (req, res, next) => {
   try {
@@ -38,6 +39,30 @@ export const getFeedPosts = async (req, res, next) => {
     return res.status(200).json({
       message: "Feed posts has been fetched successfully",
       data: feedPosts,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deletePost = async (req, res, next) => {
+  try {
+    const userId = req.user._id;
+    const postId = req.body.id;
+
+    const post = await Post.findById(postId);
+    if (!post) return next(handleError(404, "Post not found!"));
+
+    if (post.author.toString() !== userId.toString())
+      return next(
+        handleError(401, "You are not authorized to delete this post")
+      );
+
+    await Post.findByIdAndDelete(postId);
+
+    return res.status(200).json({
+      message: "Post has been deleted successfully",
+      data: "",
     });
   } catch (error) {
     next(error);
