@@ -46,3 +46,41 @@ export const getUserProfile = async (req, res, next) => {
     next(error);
   }
 };
+
+export const updateUserProfile = async (req, res, next) => {
+  try {
+    const allowedFields = [
+      "name",
+      "username",
+      "headline",
+      "about",
+      "location",
+      "profilePicture",
+      "bannerImg",
+      "skills",
+      "experience",
+      "education",
+    ];
+
+    const updatedData = {};
+
+    for (const field of allowedFields) {
+      if (req.body[field]) {
+        updatedData[field] = req.body[field];
+      }
+    }
+
+    const user = await User.findByIdAndUpdate(
+      req.user._id,
+      { $set: updatedData },
+      { new: true }
+    ).select("-password");
+
+    return res.status(200).json({
+      message: "User profile updated successfully",
+      data: user,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
