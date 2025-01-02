@@ -1,10 +1,10 @@
 import mongoose from "mongoose";
 
-const userSchema = new mongoose.Schema(
+const postSchema = new mongoose.Schema(
   {
     author: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+      ref: "Post",
       required: true,
     },
     content: {
@@ -17,15 +17,15 @@ const userSchema = new mongoose.Schema(
     likes: [
       {
         type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
+        ref: "Post",
       },
     ],
     comments: [
       {
         content: { type: String },
-        user: {
+        Post: {
           type: mongoose.Schema.Types.ObjectId,
-          ref: "User",
+          ref: "Post",
         },
         createdAt: {
           type: Date,
@@ -37,5 +37,5 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const User = mongoose.model("User", userSchema);
-export default User;
+const Post = mongoose.model("Post", postSchema);
+export default Post;
