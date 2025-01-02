@@ -10,6 +10,9 @@ const _config = {
   mailtrapToken: process.env.MAILTRAP_TOKEN,
   mailtrapEmail: process.env.MAILTRAP_EMAIL,
   mailtrapName: process.env.MAILTRAP_NAME,
+  cloudinaryName: process.env.CLOUDINARY_NAME,
+  cloudinaryApiKey: process.env.CLOUDINARY_API_KEY,
+  cloudinaryApiSecret: process.env.CLOUDINARY_API_SECRET,
 };
 
 export const config = Object.freeze(_config);

@@ -1,3 +1,4 @@
+import cloudinary from "../config/cloudinary.config.js";
 import User from "../models/user.model.js";
 import handleError from "../utils/handleError.js";
 
@@ -56,7 +57,7 @@ export const updateUserProfile = async (req, res, next) => {
       "about",
       "location",
       "profilePicture",
-      "bannerImg",
+      "coverPicture",
       "skills",
       "experience",
       "education",
@@ -68,6 +69,15 @@ export const updateUserProfile = async (req, res, next) => {
       if (req.body[field]) {
         updatedData[field] = req.body[field];
       }
+    }
+
+    if (req.body.profilePicture) {
+      const result = await cloudinary.uploader.upload(req.body.profilePicture);
+      updatedData.profilePicture = result.secure_url;
+    }
+    if (req.body.coverPicture) {
+      const result = await cloudinary.uploader.upload(req.body.coverPicture);
+      updatedData.coverPicture = result.secure_url;
     }
 
     const user = await User.findByIdAndUpdate(
