@@ -5,6 +5,7 @@ import {
   deletePost,
   getSinglePost,
   postComment,
+  likePost,
 } from "../controllers/post.controller.js";
 import verifyToken from "../middlewares/verifyToken.middleware.js";
 
@@ -15,5 +16,6 @@ router.get("/post/single", verifyToken, getSinglePost);
 router.post("/post/create", verifyToken, createPost);
 router.post("/post/comment", verifyToken, postComment);
 router.delete("/post/delete", verifyToken, deletePost);
+router.delete("/post/like", verifyToken, likePost);
 
 export default router;

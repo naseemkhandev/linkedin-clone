@@ -94,25 +94,25 @@ export const getSinglePost = async (req, res, next) => {
 
 export const postComment = async (req, res, next) => {
   try {
-    const { id, comment } = req.body;
+    const { postId, comment } = req.body;
 
     const post = await Post.findByIdAndUpdate(
-      id,
+      postId,
       { $push: { comments: { content: comment, user: req.user._id } } },
       { new: true }
     ).populate("author", "name username name profilePicture headline");
     if (!post) return next(handleError(404, "Post not found!"));
 
     if (req.user._id.toString() !== post.author.toString()) {
-      const newNotifiacation = await Notification.create({
+      await Notification.create({
         recipient: post.author,
         type: "comment",
         relatedUser: req.user._id,
-        relatedPost: id,
+        relatedPost: postId,
       });
 
       try {
-        const postUrl = config.clientUrl + "/post" + id;
+        const postUrl = config.clientUrl + "/post" + postId;
         await sendCommentNotificationEmail(
           post.author.email,
           post.author.name,
@@ -127,6 +127,41 @@ export const postComment = async (req, res, next) => {
 
     return res.status(200).json({
       message: "You Commented on Post has been fetched successfully",
+      data: post,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const likePost = async (req, res, next) => {
+  try {
+    const { postId } = req.body;
+    const userId = req.user._id;
+
+    const post = await Post.findById(postId);
+    if (!post) return next(handleError(404, "Post not found!"));
+
+    if (post.likes.includes(userId)) {
+      post.likes = post.likes.filter(
+        (id) => id.toString() !== userId.toString()
+      );
+    } else {
+      post.likes.push(postId);
+
+      if (post.author.toString() !== userId.toString()) {
+        await Notification.create({
+          recipient: post.author,
+          type: "like",
+          relatedUser: userId,
+          relatedPost: postId,
+        });
+      }
+    }
+    await post.save();
+
+    return res.status(200).json({
+      message: "Post has been liked successfully",
       data: post,
     });
   } catch (error) {
