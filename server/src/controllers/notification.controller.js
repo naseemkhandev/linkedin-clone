@@ -37,3 +37,23 @@ export const markNotificationAsRead = async (req, res, next) => {
     next(error);
   }
 };
+
+export const deleteNotification = async (req, res, next) => {
+  try {
+    const { notificaitonId } = req.body;
+
+    const notificaiton = await Notification.findByIdAndDelete({
+      _id: notificaitonId,
+      recipient: req.user._id,
+    });
+
+    if (!notificaiton) return next(handleError(404, "Notificaiton not found!"));
+
+    return res.status(200).json({
+      message: "Notifications had been deleted successfully",
+      data: notificaiton,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
