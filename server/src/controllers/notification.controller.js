@@ -1,4 +1,5 @@
 import Notification from "../models/notification.model.js";
+import handleError from "../utils/handleError.js";
 
 export const getAllNotifications = async (req, res, next) => {
   try {
@@ -10,6 +11,27 @@ export const getAllNotifications = async (req, res, next) => {
     return res.status(200).json({
       message: "Notifications fetched successfully",
       data: notificaitons.length ? notificaitons : [],
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const markNotificationAsRead = async (req, res, next) => {
+  try {
+    const { notificaitonId } = req.body;
+
+    const notificaiton = await Notification.findByIdAndUpdate(
+      { _id: notificaitonId, recipient: req.user._id },
+      { read: true },
+      { new: true }
+    );
+
+    if (!notificaiton) return next(handleError(404, "Notificaiton not found!"));
+
+    return res.status(200).json({
+      message: "Notifications read successfully",
+      data: notificaiton,
     });
   } catch (error) {
     next(error);
