@@ -1,4 +1,6 @@
 import cloudinary from "../config/cloudinary.config.js";
+import { config } from "../config/config.js";
+import Notification from "../models/notification.model.js";
 import Post from "../models/post.model.js";
 import handleError from "../utils/handleError.js";
 
@@ -100,6 +102,28 @@ export const postComment = async (req, res, next) => {
       { new: true }
     ).populate("author", "name username name profilePicture headline");
     if (!post) return next(handleError(404, "Post not found!"));
+
+    if (req.user._id.toString() !== post.author.toString()) {
+      const newNotifiacation = await Notification.create({
+        recipient: post.author,
+        type: "comment",
+        relatedUser: req.user._id,
+        relatedPost: id,
+      });
+
+      try {
+        const postUrl = config.clientUrl + "/post" + id;
+        await sendCommentNotificationEmail(
+          post.author.email,
+          post.author.name,
+          req.user._id,
+          postUrl,
+          comment
+        );
+      } catch (error) {
+        next(error);
+      }
+    }
 
     return res.status(200).json({
       message: "You Commented on Post has been fetched successfully",

@@ -15,7 +15,7 @@ const sendWelcomeEmail = async (name, email, profileUrl) => {
 
     console.log("Welcome Email sent successfully!", response);
   } catch (error) {
-    throw error;
+    throw error.message;
   }
 };
 
