@@ -98,7 +98,7 @@ export const postComment = async (req, res, next) => {
       id,
       { $push: { comments: { content: comment, user: req.user._id } } },
       { new: true }
-    );
+    ).populate("author", "name username name profilePicture headline");
     if (!post) return next(handleError(404, "Post not found!"));
 
     return res.status(200).json({
