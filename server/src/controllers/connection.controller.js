@@ -119,8 +119,26 @@ export const rejectConnectionRequest = async (req, res, next) => {
     request.status = "rejected";
     await request.save();
 
-    res.json({ message: "Connection request rejected" });
+    res.status(200).json({ message: "Connection request rejected" });
   } catch (error) {
     next(error);
+  }
+};
+
+export const getConnectionRequests = async (req, res) => {
+  try {
+    const userId = req.user._id;
+
+    const requests = await ConnectionRequest.find({
+      recipient: userId,
+      status: "pending",
+    }).populate("sender", "name username profilePicture headline connections");
+
+    res
+      .status(200)
+      .json({ message: "Connection request rejected", data: requests });
+  } catch (error) {
+    console.error("Error in getConnectionRequests controller:", error);
+    res.status(500).json({ message: "Server error" });
   }
 };
