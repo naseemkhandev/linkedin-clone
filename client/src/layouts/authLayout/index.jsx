@@ -5,7 +5,6 @@ const AuthLayout = () => {
   const { pathname } = useLocation();
 
   const { data: authUser } = useQuery({ queryKey: ["authUser"] });
-  console.log(authUser);
 
   return authUser || authUser === undefined ? (
     <Navigate to="/" />

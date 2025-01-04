@@ -4,6 +4,7 @@ import { Navigate, Outlet } from "react-router-dom";
 
 import axiosInstance from "../../lib/axios";
 import Navbar from "./navbar";
+import { Loader } from "lucide-react";
 
 const RootLayout = () => {
   const { data: authUser, isLoading } = useQuery({
@@ -22,9 +23,12 @@ const RootLayout = () => {
     },
   });
 
-  if (isLoading) return null;
-
-  console.log(authUser);
+  if (isLoading)
+    return (
+      <div className="h-screen flex justify-center items-center">
+        <Loader size="25" className="animate-spin" />
+      </div>
+    );
 
   return authUser ? (
     <div className="min-h-screen bg-base-100">
