@@ -1,6 +1,8 @@
 import { Route, Routes } from "react-router-dom";
-import RootLayout from "./layouts/rootLayout";
 import AuthLayout from "./layouts/authLayout";
+import RootLayout from "./layouts/rootLayout";
+import Login from "./pages/auth/login";
+import Register from "./pages/auth/register";
 
 const App = () => {
   return (
@@ -14,8 +16,8 @@ const App = () => {
       </Route>
 
       <Route path="/auth" element={<AuthLayout />}>
-        <Route path="login" element={<h1>Login</h1>} />
-        <Route path="register" element={<h1>Register</h1>} />
+        <Route path="login" element={<Login />} />
+        <Route path="register" element={<Register />} />
       </Route>
     </Routes>
   );
