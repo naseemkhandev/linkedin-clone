@@ -26,7 +26,6 @@ const Login = () => {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           className="input input-bordered w-full"
-          required
         />
       </label>
 
@@ -40,7 +39,6 @@ const Login = () => {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           className="input input-bordered w-full"
-          required
         />
       </label>
 

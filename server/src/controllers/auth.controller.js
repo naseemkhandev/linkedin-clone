@@ -9,8 +9,12 @@ import handleError from "../utils/handleError.js";
 export const register = async (req, res, next) => {
   try {
     const { name, username, email, password } = req.body;
-    const isUserExist = await User.findOne({ email });
-    if (isUserExist) return next(handleError(400, "User already exists"));
+    const isEmailExist = await User.findOne({ email });
+    if (isEmailExist) return next(handleError(400, "User already exists"));
+
+    const isUsernameExist = await User.findOne({ username });
+    if (isUsernameExist)
+      return next(handleError(400, "Username already taken"));
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const newUser = await User.create({

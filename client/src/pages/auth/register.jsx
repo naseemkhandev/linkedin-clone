@@ -1,16 +1,35 @@
+import { useMutation } from "@tanstack/react-query";
 import { Loader } from "lucide-react";
 import { useState } from "react";
+import { toast } from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+
+import axiosInstatnce from "../../lib/axios.js";
 
 const Register = () => {
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
-  const isLoading = false;
+  const { mutate: registerMutation, isLoading } = useMutation({
+    mutationFn: async (data) => {
+      const response = await axiosInstatnce.post("/auth/register", data);
+      return response.data;
+    },
+    onSuccess: () => {
+      toast.success("Account created successfully");
+      navigate("/");
+    },
+    onError: (error) => {
+      toast.error(error?.response?.data?.message || "Something went wrong");
+    },
+  });
+
   const handleSignUp = (e) => {
     e.preventDefault();
-    console.log({ name, username, email, password });
+    registerMutation({ name, username, email, password });
   };
 
   return (
@@ -25,7 +44,6 @@ const Register = () => {
           value={name}
           onChange={(e) => setName(e.target.value)}
           className="input input-bordered w-full"
-          required
         />
       </label>
 
@@ -39,7 +57,6 @@ const Register = () => {
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           className="input input-bordered w-full"
-          required
         />
       </label>
 
@@ -53,7 +70,6 @@ const Register = () => {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="input input-bordered w-full"
-          required
         />
       </label>
 
@@ -67,7 +83,6 @@ const Register = () => {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           className="input input-bordered w-full"
-          required
         />
       </label>
 
