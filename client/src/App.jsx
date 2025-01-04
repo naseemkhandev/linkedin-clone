@@ -1,5 +1,5 @@
 const App = () => {
-  return <div className="text-5xl text-red-500">App</div>;
+  return <button className="btn">Button</button>;
 };
 
 export default App;
