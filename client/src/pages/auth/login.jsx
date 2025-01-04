@@ -1,14 +1,35 @@
+import { useMutation } from "@tanstack/react-query";
 import { Loader } from "lucide-react";
 import { useState } from "react";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+
+import axiosInstance from "../../lib/axios";
 
 const Login = () => {
-  const [username, setUsername] = useState("");
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const isLoading = false;
+  const { mutate: loginMutation, isLoading } = useMutation({
+    mutationFn: async (data) => {
+      const response = await axiosInstance.post("/auth/login", data);
+      return response.data.data;
+    },
+    onSuccess: (data) => {
+      const token = data.token;
+      localStorage.setItem("token", token);
+      toast.success("You have successfully logged in");
+      navigate("/");
+    },
+    onError: (error) => {
+      toast.error(error?.response?.data?.message || "Something went wrong");
+    },
+  });
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log({ username, password });
+    loginMutation({ email, password });
   };
 
   return (
@@ -18,13 +39,13 @@ const Login = () => {
     >
       <label className="form-control w-full">
         <div className="label">
-          <label className="label-text font-medium">Username</label>
+          <label className="label-text font-medium">Email</label>
         </div>
         <input
           type="text"
-          placeholder="Enter your username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
+          placeholder="Enter your email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           className="input input-bordered w-full"
         />
       </label>

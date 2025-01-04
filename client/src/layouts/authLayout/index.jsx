@@ -7,7 +7,7 @@ const AuthLayout = () => {
   const { data: authUser } = useQuery({ queryKey: ["authUser"] });
   console.log(authUser);
 
-  return authUser ? (
+  return authUser || authUser === undefined ? (
     <Navigate to="/" />
   ) : (
     <div className="h-dvh overflow-hidden flex flex-col justify-center py-12 sm:px-6 lg:px-8">
