@@ -1,4 +1,8 @@
+import { config } from "../config/config.js";
+import sendConnectionAcceptedEmail from "../emails/handlers/sendConnectionAcceptedEmail.js";
 import ConnectionRequest from "../models/connectionRequest.model.js";
+import Notification from "../models/notification.model.js";
+import User from "../models/user.model.js";
 import handleError from "../utils/handleError.js";
 
 export const sendConnectionRequest = async (req, res, next) => {
@@ -31,6 +35,68 @@ export const sendConnectionRequest = async (req, res, next) => {
     return res.status(201).json({
       message: "Connection request has been sent successfully",
       data: connection,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const acceptConnectionRequest = async (req, res, next) => {
+  try {
+    const { id: recipientId } = req.body;
+    const senderId = req.user._id;
+
+    const request = await ConnectionRequest.findById(recipientId)
+      .populate("sender", "name email username")
+      .populate("recipient", "name username");
+
+    if (!request)
+      return next(handleError(404, "Connection request not found!"));
+
+    if (recipientId.toString() === senderId.toString())
+      return next(handleError(401, "You are not authorized"));
+
+    if (request.status !== "pending")
+      return next(
+        handleError(401, "This connection has already been processed")
+      );
+
+    request.status = "accepted";
+    await request.save();
+
+    await User.findByIdAndUpdate(recipientId, {
+      $addToSet: { connections: senderId },
+    });
+    await User.findByIdAndUpdate(senderId, {
+      $addToSet: { connections: recipientId },
+    });
+
+    await Notification.create({
+      recipient: recipientId,
+      type: "connectionAccepted",
+      relatedUser: senderId,
+    });
+
+    const senderEmail = request.sender.email;
+    const senderName = request.sender.name;
+    const recipientName = request.recipient.name;
+    const profileUrl =
+      config.clientUrl + "/profile/" + request.recipient.username;
+
+    try {
+      await sendConnectionAcceptedEmail(
+        senderEmail,
+        senderName,
+        recipientName,
+        profileUrl
+      );
+    } catch (error) {
+      next(error);
+    }
+
+    return res.status(201).json({
+      message: "Connection request has been accepted successfully",
+      data: request,
     });
   } catch (error) {
     next(error);
