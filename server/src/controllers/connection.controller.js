@@ -180,3 +180,38 @@ export const removeConnection = async (req, res) => {
     next(error);
   }
 };
+
+export const getConnectionStatus = async (req, res) => {
+  try {
+    const { id: recipientId } = req.body;
+    const userId = req.user._id;
+
+    const currentUser = req.user;
+    if (currentUser.connections.includes(recipientId)) {
+      return res.status(200).json({ statu: "connected" });
+    }
+
+    const pendingRequest = await ConnectionRequest.findById({
+      $or: [
+        { sender: userId, recipient: recipientId },
+        { sender: recipientId, recipient: userId },
+      ],
+      status: "pending",
+    });
+
+    if (pendingRequest) {
+      if (pendingRequest.sender.toString() === userId.toString()) {
+        return res.json({ status: "pending" });
+      } else {
+        return res.json({
+          status: "received",
+          requestId: pendingRequest._id,
+        });
+      }
+    }
+
+    return res.statu(200).json({ status: "not_connected" });
+  } catch (error) {
+    next(error);
+  }
+};
