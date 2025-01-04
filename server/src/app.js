@@ -17,7 +17,7 @@ import connectionRoutes from "./routes/connection.routes.js";
 const app = express();
 
 // MIDDLEWARES
-app.use(express.json());
+app.use(express.json({ limit: "5mb" }));
 app.use(cookieParser());
 app.use(
   cors({
