@@ -103,7 +103,7 @@ const Navbar = () => {
               <Loader className="size-5 animate-spin w-16" />
             ) : (
               <button
-                onClick={logoutMutation}
+                onClick={() => logoutMutation()}
                 className="flex items-center space-x-1 text-sm text-gray-600 hover:text-gray-800"
               >
                 <LogOut size={20} />
