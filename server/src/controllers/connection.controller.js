@@ -134,11 +134,29 @@ export const getConnectionRequests = async (req, res) => {
       status: "pending",
     }).populate("sender", "name username profilePicture headline connections");
 
-    res
-      .status(200)
-      .json({ message: "Connection request rejected", data: requests });
+    res.status(200).json({
+      message: "Connection requests has been fetched successfully",
+      data: requests,
+    });
   } catch (error) {
-    console.error("Error in getConnectionRequests controller:", error);
-    res.status(500).json({ message: "Server error" });
+    next(error);
+  }
+};
+
+export const getUserConnections = async (req, res) => {
+  try {
+    const userId = req.user._id;
+
+    const user = await User.findById(userId).populate(
+      "connections",
+      "name username profilePicture headline connections"
+    );
+
+    res.status(200).json({
+      message: "User Connections has been fetched successfully",
+      data: requests,
+    });
+  } catch (error) {
+    next(error);
   }
 };

@@ -5,12 +5,14 @@ import {
   acceptConnectionRequest,
   rejectConnectionRequest,
   getConnectionRequests,
+  getUserConnections,
 } from "../controllers/connection.controller.js";
 const router = express.Router();
 
 router.post("/connection/request", verfiyToken, sendConnectionRequest);
 router.put("/connection/accept", verfiyToken, acceptConnectionRequest);
 router.put("/connection/reject", verfiyToken, rejectConnectionRequest);
-router.get("/", verfiyToken, getConnectionRequests);
+router.get("/requests", verfiyToken, getConnectionRequests);
+router.get("/user", verfiyToken, getUserConnections);
 
 export default router;
