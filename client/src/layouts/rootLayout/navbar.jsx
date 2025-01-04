@@ -1,27 +1,47 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, Home, Loader, LogOut, User, Users } from "lucide-react";
 import toast from "react-hot-toast";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 import axiosInstance from "../../lib/axios";
 
 const Navbar = () => {
-  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { data: authUser } = useQuery({ queryKey: ["authUser"] });
 
-  const { mutate: logoutMutation, isLoading: isLogouting } = useMutation({
+  const { mutate: logoutMutation, isLoading: isLoggingOut } = useMutation({
     mutationFn: async () => await axiosInstance.post("/auth/logout"),
-    onError: (error) =>
-      toast.error(error?.response?.data?.message || "Something went wrong"),
     onSuccess: () => {
       localStorage.removeItem("token");
-      navigate("/auth/login");
+      queryClient.invalidateQueries({ queryKey: ["authUser"] });
       toast.success("You have successfully logged out");
     },
   });
 
-  const unreadConnectionRequestsCount = 5;
-  const unreadNotificationCount = 3;
+  const { data: notifications } = useQuery({
+    queryKey: ["notifications"],
+    queryFn: async () => {
+      const response = await axiosInstance.get("/notifications");
+      return response.data.data;
+    },
+    enabled: !!authUser,
+  });
+
+  const { data: connectionRequests } = useQuery({
+    queryKey: ["connectionRequests"],
+    queryFn: async () => {
+      const response = await axiosInstance.get("/connections/requests");
+      return response.data.data;
+    },
+    enabled: !!authUser,
+  });
+
+  const unreadConnectionRequestsCount = connectionRequests?.filter(
+    (request) => !request.isRead
+  ).length;
+  const unreadNotificationCount = notifications?.filter(
+    (notification) => !notification.isRead
+  ).length;
 
   return (
     <nav className="bg-secondary shadow-md sticky top-0 z-10">
@@ -79,7 +99,7 @@ const Navbar = () => {
               <span className="text-xs hidden md:block">Profile</span>
             </Link>
 
-            {isLogouting ? (
+            {isLoggingOut ? (
               <Loader className="size-5 animate-spin w-16" />
             ) : (
               <button

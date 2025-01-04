@@ -3,8 +3,27 @@ import AuthLayout from "./layouts/authLayout";
 import RootLayout from "./layouts/rootLayout";
 import Login from "./pages/auth/login";
 import Register from "./pages/auth/register";
+import { useQuery } from "@tanstack/react-query";
+import axiosInstance from "./lib/axios";
+import toast from "react-hot-toast";
 
 const App = () => {
+  useQuery({
+    queryKey: ["authUser"],
+    queryFn: async () => {
+      try {
+        const response = await axiosInstance.get("/users/user/auth-user");
+        return response.data.data;
+      } catch (error) {
+        if (error.response && error.response.status === 401) {
+          return null;
+        } else {
+          toast.error(error?.response?.data?.message || "Something went wrong");
+        }
+      }
+    },
+  });
+
   return (
     <Routes>
       <Route path="/" element={<RootLayout />}>
@@ -12,7 +31,7 @@ const App = () => {
         <Route path="notifications" element={<h1>Notifications</h1>} />
         <Route path="network" element={<h1>Network</h1>} />
         <Route path="post/:postId" element={<h1>Post</h1>} />
-        <Route path="porfile/:username" element={<h1>Profile</h1>} />
+        <Route path="profile/:username" element={<h1>Profile</h1>} />
       </Route>
 
       <Route path="/auth" element={<AuthLayout />}>

@@ -1,17 +1,17 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Loader } from "lucide-react";
 import { useState } from "react";
 import { toast } from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
 
 import axiosInstatnce from "../../lib/axios.js";
 
 const Register = () => {
-  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+
+  const queryClient = useQueryClient();
 
   const { mutate: registerMutation, isLoading } = useMutation({
     mutationFn: async (data) => {
@@ -21,8 +21,8 @@ const Register = () => {
     onSuccess: (data) => {
       const token = data.token;
       localStorage.setItem("token", token);
+      queryClient.invalidateQueries({ queryKey: ["authUser"] });
       toast.success("Account created successfully");
-      navigate("/");
     },
     onError: (error) => {
       toast.error(error?.response?.data?.message || "Something went wrong");

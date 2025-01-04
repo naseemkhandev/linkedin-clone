@@ -59,7 +59,7 @@ export const login = async (req, res, next) => {
     const { password: _, ...user } = isUserExist._doc;
     const token = generateToken(user, res);
 
-    res.status(201).json({
+    res.status(200).json({
       message: "User logged in successfully",
       data: { ...user, token },
     });
