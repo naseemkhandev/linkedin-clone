@@ -1,9 +1,24 @@
-import { useQuery } from "@tanstack/react-query";
-import { Bell, Home, LogOut, User, Users } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { Bell, Home, Loader, LogOut, User, Users } from "lucide-react";
+import toast from "react-hot-toast";
+import { Link, useNavigate } from "react-router-dom";
+
+import axiosInstance from "../../lib/axios";
 
 const Navbar = () => {
+  const navigate = useNavigate();
   const { data: authUser } = useQuery({ queryKey: ["authUser"] });
+
+  const { mutate: logoutMutation, isLoading: isLogouting } = useMutation({
+    mutationFn: async () => await axiosInstance.post("/auth/logout"),
+    onError: (error) =>
+      toast.error(error?.response?.data?.message || "Something went wrong"),
+    onSuccess: () => {
+      localStorage.removeItem("token");
+      navigate("/auth/login");
+      toast.success("You have successfully logged out");
+    },
+  });
 
   const unreadConnectionRequestsCount = 5;
   const unreadNotificationCount = 3;
@@ -61,12 +76,20 @@ const Navbar = () => {
               className="text-neutral flex flex-col items-center"
             >
               <User size={20} />
-              <span className="text-xs hidden md:block">Me</span>
+              <span className="text-xs hidden md:block">Profile</span>
             </Link>
-            <button className="flex items-center space-x-1 text-sm text-gray-600 hover:text-gray-800">
-              <LogOut size={20} />
-              <span className="hidden md:inline">Logout</span>
-            </button>
+
+            {isLogouting ? (
+              <Loader className="size-5 animate-spin w-16" />
+            ) : (
+              <button
+                onClick={logoutMutation}
+                className="flex items-center space-x-1 text-sm text-gray-600 hover:text-gray-800"
+              >
+                <LogOut size={20} />
+                <span className="hidden md:inline">Logout</span>
+              </button>
+            )}
           </div>
         </div>
       </div>
