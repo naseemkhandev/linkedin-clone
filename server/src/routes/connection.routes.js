@@ -3,10 +3,12 @@ import verfiyToken from "../middlewares/verifyToken.middleware.js";
 import {
   sendConnectionRequest,
   acceptConnectionRequest,
+  rejectConnectionRequest,
 } from "../controllers/connection.controller.js";
 const router = express.Router();
 
 router.post("/connection/request", verfiyToken, sendConnectionRequest);
 router.put("/connection/accept", verfiyToken, acceptConnectionRequest);
+router.put("/connection/reject", verfiyToken, rejectConnectionRequest);
 
 export default router;

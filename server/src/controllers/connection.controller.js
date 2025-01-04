@@ -102,3 +102,25 @@ export const acceptConnectionRequest = async (req, res, next) => {
     next(error);
   }
 };
+
+export const rejectConnectionRequest = async (req, res, next) => {
+  try {
+    const { id: recipientId } = req.body;
+    const senderId = req.user._id;
+
+    const request = await ConnectionRequest.findById(recipientId);
+
+    if (request.recipient.toString() !== senderId.toString())
+      return next(handleError(403, "Not authorized to reject this request"));
+
+    if (request.status !== "pending")
+      return next(handleError(400, "This request has already been processed"));
+
+    request.status = "rejected";
+    await request.save();
+
+    res.json({ message: "Connection request rejected" });
+  } catch (error) {
+    next(error);
+  }
+};
