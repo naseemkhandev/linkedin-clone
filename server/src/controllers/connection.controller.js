@@ -160,3 +160,23 @@ export const getUserConnections = async (req, res) => {
     next(error);
   }
 };
+
+export const removeConnection = async (req, res) => {
+  try {
+    const { id: recipientId } = req.body;
+    const userId = req.user._id;
+
+    await User.findByIdAndUpdate(userId, {
+      $pull: { connections: recipientId },
+    });
+    await User.findByIdAndUpdate(recipientId, {
+      $pull: { connections: userId },
+    });
+
+    res.status(200).json({
+      message: "Connection has been removed fetched successfully",
+    });
+  } catch (error) {
+    next(error);
+  }
+};

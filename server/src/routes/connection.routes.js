@@ -14,5 +14,6 @@ router.put("/connection/accept", verfiyToken, acceptConnectionRequest);
 router.put("/connection/reject", verfiyToken, rejectConnectionRequest);
 router.get("/requests", verfiyToken, getConnectionRequests);
 router.get("/user", verfiyToken, getUserConnections);
+router.put("/connection/remove", verfiyToken, getUserConnections);
 
 export default router;
