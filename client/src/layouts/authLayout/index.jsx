@@ -1,9 +1,15 @@
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { Link, Navigate, Outlet, useLocation } from "react-router-dom";
 
 const AuthLayout = () => {
   const { pathname } = useLocation();
 
-  return (
+  const { data: authUser } = useQuery({ queryKey: ["authUser"] });
+  console.log(authUser);
+
+  return authUser ? (
+    <Navigate to="/" />
+  ) : (
     <div className="h-dvh overflow-hidden flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <img className="mx-auto h-36 w-auto" src="/logo.svg" alt="LinkedIn" />

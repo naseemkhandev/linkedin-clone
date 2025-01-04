@@ -16,9 +16,11 @@ const Register = () => {
   const { mutate: registerMutation, isLoading } = useMutation({
     mutationFn: async (data) => {
       const response = await axiosInstatnce.post("/auth/register", data);
-      return response.data;
+      return response.data.data;
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      const token = data.token;
+      localStorage.setItem("token", token);
       toast.success("Account created successfully");
       navigate("/");
     },
