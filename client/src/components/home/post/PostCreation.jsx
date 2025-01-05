@@ -3,7 +3,7 @@ import { Image, Loader } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-import axiosInstance from "../../lib/axios";
+import axiosInstance from "../../../lib/axios";
 
 const PostCreation = ({ user }) => {
   const [content, setContent] = useState("");

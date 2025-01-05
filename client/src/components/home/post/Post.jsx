@@ -12,7 +12,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useParams } from "react-router-dom";
 
-import axiosInstance from "../../lib/axios";
+import axiosInstance from "../../../lib/axios";
 import PostAction from "./PostAction";
 
 const Post = ({ post }) => {
