@@ -19,7 +19,7 @@ export const getSuggestedConnections = async (req, res, next) => {
     const user = req.user;
     const suggestedUsers = await User.aggregate([
       { $match: { _id: { $ne: user._id, $nin: user.connections } } },
-      { $sample: { size: 5 } },
+      { $sample: { size: 6 } },
       { $project: { name: 1, username: 1, email: 1, headline: 1 } },
     ]);
 

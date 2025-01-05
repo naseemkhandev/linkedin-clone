@@ -17,7 +17,7 @@ const Sidebar = ({ user }) => {
   });
 
   return (
-    <div className="bg-secondary rounded-lg shadow">
+    <div className="bg-secondary rounded-lg shadow sticky top-20 h-fit">
       <div className="p-4 text-center">
         <div
           className="h-16 rounded-t-lg bg-cover bg-center"

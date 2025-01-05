@@ -32,7 +32,7 @@ export const createPost = async (req, res, next) => {
 export const getFeedPosts = async (req, res, next) => {
   try {
     const feedPosts = await Post.find({
-      author: { $in: req.user.connections },
+      author: { $in: [...req.user.connections, req.user._id] },
     })
       .populate("author", "name username profilePicute headline")
       .populate("comments.user", "name profilePicute")

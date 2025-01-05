@@ -55,7 +55,7 @@ const HomePage = () => {
       </div>
 
       {recommendedUsers?.length > 0 && (
-        <div className="col-span-1 lg:col-span-1 hidden lg:block">
+        <div className="col-span-1 lg:col-span-1 hidden lg:block sticky top-20 h-fit">
           <div className="bg-secondary rounded-lg shadow p-4">
             <h2 className="font-semibold mb-4">People you may know</h2>
             {recommendedUsers?.map((user) => (

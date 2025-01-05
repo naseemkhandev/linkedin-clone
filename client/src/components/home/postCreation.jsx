@@ -1,12 +1,50 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Image, Loader } from "lucide-react";
 import { useState } from "react";
+import toast from "react-hot-toast";
+
+import axiosInstance from "../../lib/axios";
 
 const PostCreation = ({ user }) => {
   const [content, setContent] = useState("");
   const [image, setImage] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
 
-  const isPending = false;
+  const queryClient = useQueryClient();
+
+  const { mutate: createPostMutation, isPending } = useMutation({
+    mutationFn: async (data) => {
+      const response = await axiosInstance.post("/posts/post/create", data, {
+        headers: { "Content-Type": "application/json" },
+      });
+      return response.data.data;
+    },
+    onSuccess: () => {
+      resetForm();
+      queryClient.invalidateQueries(["posts"]);
+      toast.success("Post created successfully");
+    },
+    onerror: (error) => {
+      toast.error(error.response.data.message || "Failed to create post");
+    },
+  });
+
+  const handleCreatePost = async (e) => {
+    try {
+      e.preventDefault();
+      const postData = { content };
+      if (image) postData.image = await readFileAsDataURL(image);
+      createPostMutation(postData);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const resetForm = () => {
+    setContent("");
+    setImage(null);
+    setImagePreview(null);
+  };
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -69,6 +107,7 @@ const PostCreation = ({ user }) => {
 
         <button
           className="bg-primary text-white rounded-lg px-4 py-2 hover:bg-primary-dark transition-colors duration-200"
+          onClick={handleCreatePost}
           disabled={isPending}
         >
           {isPending ? <Loader className="size-5 animate-spin" /> : "Share"}
