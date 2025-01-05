@@ -147,7 +147,7 @@ export const getUserConnections = async (req, res, next) => {
   try {
     const userId = req.user._id;
 
-    const user = await User.findById(userId).populate(
+    const requests = await User.findById(userId).populate(
       "connections",
       "name username profilePicture headline connections"
     );

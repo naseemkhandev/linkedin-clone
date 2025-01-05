@@ -10,6 +10,7 @@ import HomePage from "./pages/home";
 import NotificationsPage from "./pages/notifications";
 import PostPage from "./pages/post";
 import ProfilePage from "./pages/profile";
+import NetworkPage from "./pages/network";
 
 const App = () => {
   useQuery({
@@ -33,7 +34,7 @@ const App = () => {
       <Route path="/" element={<RootLayout />}>
         <Route index={true} element={<HomePage />} />
         <Route path="notifications" element={<NotificationsPage />} />
-        <Route path="network" element={<h1>Network</h1>} />
+        <Route path="network" element={<NetworkPage />} />
         <Route path="post/:postId" element={<PostPage />} />
         <Route path="profile/:username" element={<ProfilePage />} />
       </Route>

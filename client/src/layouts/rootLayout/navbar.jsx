@@ -36,7 +36,7 @@ const Navbar = () => {
     enabled: !!authUser,
   });
 
-  const unreadConnectionRequestsCount = connectionRequests?.filter(
+  const unreadConnectionRequestsCount = connectionRequests?.data?.data?.filter(
     (request) => !request.read
   ).length;
   const unreadNotificationCount = notifications?.filter(
