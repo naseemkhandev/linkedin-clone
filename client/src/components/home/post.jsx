@@ -1,3 +1,4 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { formatDistanceToNow } from "date-fns";
 import {
   Loader,
@@ -7,20 +8,99 @@ import {
   ThumbsUp,
   Trash2,
 } from "lucide-react";
-import { Link } from "react-router-dom";
-
-import PostAction from "./PostAction";
 import { useState } from "react";
+import toast from "react-hot-toast";
+import { Link, useParams } from "react-router-dom";
+
+import axiosInstance from "../../lib/axios";
+import PostAction from "./PostAction";
 
 const Post = ({ post }) => {
-  const [newComment, setNewComment] = useState("");
+  const { postId } = useParams();
 
-  const isDeletingPost = false;
-  const isOwner = false;
-  const isLiked = false;
-  const comments = [];
-  const showComments = false;
-  const isAddingComment = false;
+  const { data: authUser } = useQuery({ queryKey: ["authUser"] });
+  const [showComments, setShowComments] = useState(false);
+  const [newComment, setNewComment] = useState("");
+  const [comments, setComments] = useState(post.comments || []);
+  const isOwner = authUser._id === post.author._id;
+  const isLiked = post.likes.includes(authUser._id);
+
+  const queryClient = useQueryClient();
+
+  const { mutate: deletePost, isPending: isDeletingPost } = useMutation({
+    mutationFn: async () => {
+      await axiosInstance.delete(`/posts/post/delete`, {
+        data: { id: post._id },
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["posts"] });
+      toast.success("Post deleted successfully");
+    },
+    onError: (error) => {
+      toast.error(error.response.data.message);
+    },
+  });
+
+  const { mutate: createComment, isPending: isAddingComment } = useMutation({
+    mutationFn: async (newComment) => {
+      await axiosInstance.post(`/posts/post/comment`, {
+        postId: post._id,
+        comment: newComment,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["posts"] });
+      toast.success("Comment added successfully");
+    },
+    onError: (err) => {
+      toast.error(err.response.data.message || "Failed to add comment");
+    },
+  });
+
+  const { mutate: likePost, isPending: isLikingPost } = useMutation({
+    mutationFn: async () => {
+      await axiosInstance.post(`/posts/post/like`, { postId: post._id });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["posts"] });
+      queryClient.invalidateQueries({ queryKey: ["post", postId] });
+    },
+  });
+
+  const handleDeletePost = () => {
+    document.getElementById("delete_modal").showModal();
+  };
+
+  const confirmDeletePost = () => {
+    deletePost();
+    document.getElementById("delete_modal").close();
+  };
+
+  const handleLikePost = async () => {
+    if (isLikingPost) return;
+    likePost();
+  };
+
+  const handleAddComment = async (e) => {
+    e.preventDefault();
+    if (newComment.trim()) {
+      createComment(newComment);
+      setNewComment("");
+      setComments([
+        ...comments,
+        {
+          content: newComment,
+          user: {
+            _id: authUser._id,
+            name: authUser.name,
+            profilePicture: authUser.profilePicture,
+          },
+          createdAt: new Date(),
+        },
+      ]);
+    }
+  };
 
   return (
     <div className="bg-secondary rounded-lg shadow mb-4">
@@ -49,7 +129,10 @@ const Post = ({ post }) => {
           </div>
 
           {isOwner && (
-            <button className="text-red-500 hover:text-red-700">
+            <button
+              onClick={handleDeletePost}
+              className="text-red-500 hover:text-red-700"
+            >
               {isDeletingPost ? (
                 <Loader size={18} className="animate-spin" />
               ) : (
@@ -76,12 +159,14 @@ const Post = ({ post }) => {
                 className={isLiked ? "text-blue-500  fill-blue-300" : ""}
               />
             }
+            onClick={handleLikePost}
             text={`Like (${post.likes.length})`}
           />
 
           <PostAction
             icon={<MessageCircle size={18} />}
             text={`Comment (${comments.length})`}
+            onClick={() => setShowComments(!showComments)}
           />
           <PostAction icon={<Share2 size={18} />} text="Share" />
         </div>
@@ -115,7 +200,7 @@ const Post = ({ post }) => {
             ))}
           </div>
 
-          <form className="flex items-center">
+          <form className="flex items-center" onSubmit={handleAddComment}>
             <input
               type="text"
               value={newComment}
@@ -137,6 +222,24 @@ const Post = ({ post }) => {
           </form>
         </div>
       )}
+
+      <dialog id="delete_modal" className="modal">
+        <div className="modal-box">
+          <h3 className="font-bold text-lg">Confirm Deletion</h3>
+          <p className="py-4">Are you sure you want to delete this post?</p>
+          <div className="modal-action">
+            <button
+              className="btn"
+              onClick={() => document.getElementById("delete_modal").close()}
+            >
+              Cancel
+            </button>
+            <button className="btn btn-danger" onClick={confirmDeletePost}>
+              Delete
+            </button>
+          </div>
+        </div>
+      </dialog>
     </div>
   );
 };

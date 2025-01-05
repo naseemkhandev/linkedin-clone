@@ -1,5 +1,6 @@
 import cloudinary from "../config/cloudinary.config.js";
 import { config } from "../config/config.js";
+import sendCommentNotificationEmail from "../emails/handlers/sendCommentNotificationEmail.js";
 import Notification from "../models/notification.model.js";
 import Post from "../models/post.model.js";
 import handleError from "../utils/handleError.js";
@@ -147,7 +148,7 @@ export const likePost = async (req, res, next) => {
         (id) => id.toString() !== userId.toString()
       );
     } else {
-      post.likes.push(postId);
+      post.likes.push(userId);
 
       if (post.author.toString() !== userId.toString()) {
         await Notification.create({

@@ -16,6 +16,6 @@ router.get("/post/single", verifyToken, getSinglePost);
 router.post("/post/create", verifyToken, createPost);
 router.post("/post/comment", verifyToken, postComment);
 router.delete("/post/delete", verifyToken, deletePost);
-router.delete("/post/like", verifyToken, likePost);
+router.post("/post/like", verifyToken, likePost);
 
 export default router;
