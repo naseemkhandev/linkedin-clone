@@ -4,7 +4,7 @@ import { Users } from "lucide-react";
 import Sidebar from "../../components/common/sidebar";
 import Post from "../../components/home/post/Post";
 import PostCreation from "../../components/home/post/PostCreation";
-import RecommendedUsers from "../../components/home/RecommendedUsers";
+import RecommendedUsers from "../../components/home/recommendedUsers";
 import axiosInstance from "../../lib/axios";
 
 const HomePage = () => {
