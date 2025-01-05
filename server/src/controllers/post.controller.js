@@ -79,7 +79,7 @@ export const deletePost = async (req, res, next) => {
 
 export const getSinglePost = async (req, res, next) => {
   try {
-    const post = await Post.findById(req.body.id)
+    const post = await Post.findById(req.params.postId)
       .populate("author", "username name profilePicture headline")
       .populate("comments.user", "profilePicture name username headline");
     if (!post) return next(handleError(404, "Post not found!"));
