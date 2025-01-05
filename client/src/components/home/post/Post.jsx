@@ -111,7 +111,7 @@ const Post = ({ post }) => {
               <img
                 src={post.author.profilePicture || "/avatar.png"}
                 alt={post.author.name}
-                className="size-10 rounded-full mr-3"
+                className="size-10 rounded-full mr-3 object-cover object-top"
               />
             </Link>
 
@@ -147,7 +147,7 @@ const Post = ({ post }) => {
           <img
             src={post.image}
             alt="Post content"
-            className="rounded-lg w-full mb-4"
+            className="rounded-lg w-full mb-4 object-cover object-top"
           />
         )}
 
@@ -183,7 +183,7 @@ const Post = ({ post }) => {
                 <img
                   src={comment.user.profilePicture || "/avatar.png"}
                   alt={comment.user.name}
-                  className="w-8 h-8 rounded-full mr-2 flex-shrink-0"
+                  className="w-8 h-8 rounded-full mr-2 flex-shrink-0 object-cover object-top"
                 />
                 <div className="flex-grow">
                   <div className="flex items-center mb-1">

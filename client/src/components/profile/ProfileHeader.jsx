@@ -186,7 +186,7 @@ const ProfileHeader = ({ userData, onSave, isOwnProfile }) => {
       <div className="p-4">
         <div className="relative -mt-20 mb-4">
           <img
-            className="w-32 h-32 rounded-full mx-auto object-cover"
+            className="w-32 h-32 rounded-full mx-auto object-cover object-cover object-top"
             src={
               editedData.profilePicture ||
               userData.profilePicture ||

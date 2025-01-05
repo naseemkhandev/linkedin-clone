@@ -29,7 +29,7 @@ const Sidebar = ({ user }) => {
           <img
             src={user.profilePicture || "/avatar.png"}
             alt={user.name}
-            className="w-20 h-20 rounded-full mx-auto mt-[-40px]"
+            className="w-20 h-20 rounded-full object-cover object-top mx-auto mt-[-40px]"
           />
           <h2 className="text-xl font-semibold mt-2">{user.name}</h2>
         </Link>

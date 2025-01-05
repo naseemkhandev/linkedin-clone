@@ -71,7 +71,7 @@ const PostCreation = ({ user }) => {
         <img
           src={user.profilePicture || "/avatar.png"}
           alt={user.name}
-          className="size-12 rounded-full"
+          className="size-12 rounded-full object-cover object-top"
         />
         <textarea
           placeholder="What's on your mind?"
@@ -86,7 +86,7 @@ const PostCreation = ({ user }) => {
           <img
             src={imagePreview}
             alt="Selected"
-            className="w-full h-auto rounded-lg"
+            className="w-full h-auto rounded-lg object-cover object-top"
           />
         </div>
       )}
