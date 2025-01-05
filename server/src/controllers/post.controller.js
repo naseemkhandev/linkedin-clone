@@ -32,15 +32,19 @@ export const createPost = async (req, res, next) => {
 
 export const getFeedPosts = async (req, res, next) => {
   try {
-    const feedPosts = await Post.find({
-      author: { $in: [...req.user.connections, req.user._id] },
-    })
+    const query =
+      req.user.connections.length > 0
+        ? { author: { $in: [...req.user.connections, req.user._id] } }
+        : {};
+
+    const feedPosts = await Post.find(query)
       .populate("author", "name username profilePicute headline")
       .populate("comments.user", "name profilePicute")
-      .sort({ createdAt: -1 });
+      .sort({ createdAt: -1 })
+      .limit(20);
 
     return res.status(200).json({
-      message: "Feed posts has been fetched successfully",
+      message: "Feed posts have been fetched successfully",
       data: feedPosts,
     });
   } catch (error) {
