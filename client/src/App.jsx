@@ -9,6 +9,7 @@ import Register from "./pages/auth/register";
 import HomePage from "./pages/home";
 import NotificationsPage from "./pages/notifications";
 import PostPage from "./pages/post";
+import ProfilePage from "./pages/profile";
 
 const App = () => {
   useQuery({
@@ -34,7 +35,7 @@ const App = () => {
         <Route path="notifications" element={<NotificationsPage />} />
         <Route path="network" element={<h1>Network</h1>} />
         <Route path="post/:postId" element={<PostPage />} />
-        <Route path="profile/:username" element={<h1>Profile</h1>} />
+        <Route path="profile/:username" element={<ProfilePage />} />
       </Route>
 
       <Route path="/auth" element={<AuthLayout />}>
