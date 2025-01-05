@@ -10,6 +10,6 @@ const router = express.Router();
 
 router.get("/", verifyToken, getAllNotifications);
 router.put("/notification/read", verifyToken, markNotificationAsRead);
-router.put("/notification/delete", verifyToken, deleteNotification);
+router.delete("/notification/delete", verifyToken, deleteNotification);
 
 export default router;

@@ -1,12 +1,13 @@
+import { useQuery } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 import { Route, Routes } from "react-router-dom";
 import AuthLayout from "./layouts/authLayout";
 import RootLayout from "./layouts/rootLayout";
+import axiosInstance from "./lib/axios";
 import Login from "./pages/auth/login";
 import Register from "./pages/auth/register";
-import { useQuery } from "@tanstack/react-query";
-import axiosInstance from "./lib/axios";
-import toast from "react-hot-toast";
 import HomePage from "./pages/home";
+import NotificationsPage from "./pages/notifications";
 
 const App = () => {
   useQuery({
@@ -29,7 +30,7 @@ const App = () => {
     <Routes>
       <Route path="/" element={<RootLayout />}>
         <Route index={true} element={<HomePage />} />
-        <Route path="notifications" element={<h1>Notifications</h1>} />
+        <Route path="notifications" element={<NotificationsPage />} />
         <Route path="network" element={<h1>Network</h1>} />
         <Route path="post/:postId" element={<h1>Post</h1>} />
         <Route path="profile/:username" element={<h1>Profile</h1>} />

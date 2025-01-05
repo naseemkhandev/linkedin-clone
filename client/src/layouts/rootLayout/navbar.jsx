@@ -37,10 +37,10 @@ const Navbar = () => {
   });
 
   const unreadConnectionRequestsCount = connectionRequests?.filter(
-    (request) => !request.isRead
+    (request) => !request.read
   ).length;
   const unreadNotificationCount = notifications?.filter(
-    (notification) => !notification.isRead
+    (notification) => !notification.read
   ).length;
 
   return (
