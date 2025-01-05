@@ -2,9 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Users } from "lucide-react";
 
 import Sidebar from "../../components/common/sidebar";
-import Post from "../../components/home/post";
-import PostCreation from "../../components/home/postCreation";
-import RecommendedUsers from "../../components/home/recommendedUsers";
+import Post from "../../components/home/Post";
+import PostCreation from "../../components/home/PostCreation";
+import RecommendedUsers from "../../components/home/RecommendedUsers";
 import axiosInstance from "../../lib/axios";
 
 const HomePage = () => {
