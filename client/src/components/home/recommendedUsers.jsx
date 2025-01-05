@@ -28,7 +28,7 @@ const RecommendedUsers = ({ user }) => {
           className="w-12 h-12 rounded-full mr-3"
         />
         <div>
-          <h3 className="font-semibold text-sm">{user.name}</h3>
+          <h3 className="font-semibold text-sm capitalize">{user.name}</h3>
           <p className="text-xs text-info">{user.headline}</p>
         </div>
       </Link>

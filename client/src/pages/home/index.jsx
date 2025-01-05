@@ -14,19 +14,17 @@ const HomePage = () => {
     queryKey: ["recommendedUsers"],
     queryFn: async () => {
       const res = await axiosInstance.get("/users/suggestions");
-      return res.data;
+      return res.data.data;
     },
   });
 
   const { data: posts } = useQuery({
     queryKey: ["posts"],
     queryFn: async () => {
-      const res = await axiosInstance.get("/posts");
-      return res.data;
+      const res = await axiosInstance.get("/posts/feed");
+      return res.data.data;
     },
   });
-
-  console.log("posts", posts);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
