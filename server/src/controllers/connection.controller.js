@@ -19,7 +19,7 @@ export const sendConnectionRequest = async (req, res, next) => {
       return next(handleError(400, "You are already connected"));
 
     const isConnectionAlreadySent = await ConnectionRequest.findOne({
-      sender: req.user._id,
+      sender: senderId,
       recipient: recipientId,
       status: "pending",
     });
@@ -28,12 +28,12 @@ export const sendConnectionRequest = async (req, res, next) => {
       return next(handleError(400, "You already sent a connection request"));
 
     const connection = await ConnectionRequest.create({
-      sender: req.user._id,
+      sender: senderId,
       recipient: recipientId,
     });
 
     return res.status(201).json({
-      message: "Connection request has been sent successfully",
+      message: "Connection request sent successfully",
       data: connection,
     });
   } catch (error) {
@@ -125,7 +125,7 @@ export const rejectConnectionRequest = async (req, res, next) => {
   }
 };
 
-export const getConnectionRequests = async (req, res) => {
+export const getConnectionRequests = async (req, res, next) => {
   try {
     const userId = req.user._id;
 
@@ -143,7 +143,7 @@ export const getConnectionRequests = async (req, res) => {
   }
 };
 
-export const getUserConnections = async (req, res) => {
+export const getUserConnections = async (req, res, next) => {
   try {
     const userId = req.user._id;
 
@@ -161,7 +161,7 @@ export const getUserConnections = async (req, res) => {
   }
 };
 
-export const removeConnection = async (req, res) => {
+export const removeConnection = async (req, res, next) => {
   try {
     const { id: recipientId } = req.body;
     const userId = req.user._id;
@@ -181,17 +181,17 @@ export const removeConnection = async (req, res) => {
   }
 };
 
-export const getConnectionStatus = async (req, res) => {
+export const getConnectionStatus = async (req, res, next) => {
   try {
     const { id: recipientId } = req.body;
     const userId = req.user._id;
 
     const currentUser = req.user;
     if (currentUser.connections.includes(recipientId)) {
-      return res.status(200).json({ statu: "connected" });
+      return res.status(200).json({ status: "connected" });
     }
 
-    const pendingRequest = await ConnectionRequest.findById({
+    const pendingRequest = await ConnectionRequest.findOne({
       $or: [
         { sender: userId, recipient: recipientId },
         { sender: recipientId, recipient: userId },
@@ -210,7 +210,7 @@ export const getConnectionStatus = async (req, res) => {
       }
     }
 
-    return res.statu(200).json({ status: "not_connected" });
+    res.status(200).json({ status: "not_connected" });
   } catch (error) {
     next(error);
   }
