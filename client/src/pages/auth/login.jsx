@@ -8,7 +8,7 @@ import axiosInstance from "../../lib/axios";
 const Login = () => {
   const queryClient = useQueryClient();
   const [email, setEmail] = useState("demo@gmail.com");
-  const [password, setPassword] = useState("demopassword");
+  const [password, setPassword] = useState("demo123");
 
   const { mutate: loginMutation, isPending } = useMutation({
     mutationFn: async (data) => {
