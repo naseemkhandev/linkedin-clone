@@ -43,18 +43,18 @@ export const sendConnectionRequest = async (req, res, next) => {
 
 export const acceptConnectionRequest = async (req, res, next) => {
   try {
-    const { id: recipientId } = req.body;
-    const senderId = req.user._id;
+    const { id: requestId } = req.body;
+    const userId = req.user._id;
 
-    const request = await ConnectionRequest.findById(recipientId)
+    const request = await ConnectionRequest.findById(requestId)
       .populate("sender", "name email username")
       .populate("recipient", "name username");
 
     if (!request)
       return next(handleError(404, "Connection request not found!"));
 
-    if (recipientId.toString() === senderId.toString())
-      return next(handleError(401, "You are not authorized"));
+    if (request.recipient._id.toString() !== userId.toString())
+      return next(handleError(401, "You are not authorized to accept this request"));
 
     if (request.status !== "pending")
       return next(
@@ -64,17 +64,20 @@ export const acceptConnectionRequest = async (req, res, next) => {
     request.status = "accepted";
     await request.save();
 
-    await User.findByIdAndUpdate(recipientId, {
-      $addToSet: { connections: senderId },
-    });
+    const senderId = request.sender._id;
+    const recipientId = request.recipient._id;
+
     await User.findByIdAndUpdate(senderId, {
       $addToSet: { connections: recipientId },
     });
+    await User.findByIdAndUpdate(recipientId, {
+      $addToSet: { connections: senderId },
+    });
 
     await Notification.create({
-      recipient: recipientId,
+      recipient: senderId,
       type: "connectionAccepted",
-      relatedUser: senderId,
+      relatedUser: recipientId,
     });
 
     const senderEmail = request.sender.email;
@@ -91,7 +94,7 @@ export const acceptConnectionRequest = async (req, res, next) => {
         profileUrl
       );
     } catch (error) {
-      next(error);
+      console.log("Email sending failed:", error);
     }
 
     return res.status(201).json({

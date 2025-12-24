@@ -32,7 +32,7 @@ const RecommendedUsers = ({ user }) => {
     },
   });
 
-  const { mutate: acceptRequest } = useMutation({
+  const { mutate: acceptRequest, isPending: isAccepting } = useMutation({
     mutationFn: (requestId) =>
       axiosInstance.put(`/connections/connection/accept`, { id: requestId }),
     onSuccess: () => {
@@ -49,7 +49,7 @@ const RecommendedUsers = ({ user }) => {
     },
   });
 
-  const { mutate: rejectRequest } = useMutation({
+  const { mutate: rejectRequest, isPending: isRejecting } = useMutation({
     mutationFn: (requestId) =>
       axiosInstance.put(`/connections/connection/reject`, {
         data: { id: requestId },
@@ -93,15 +93,25 @@ const RecommendedUsers = ({ user }) => {
           <div className="flex gap-2 justify-center">
             <button
               onClick={() => acceptRequest(connectionStatus.data.requestId)}
-              className={`rounded-full p-1 flex items-center justify-center bg-green-500 hover:bg-green-600 text-white`}
+              disabled={isAccepting || isRejecting}
+              className={`rounded-full p-1 flex items-center justify-center ${
+                isAccepting || isRejecting
+                  ? "bg-gray-400"
+                  : "bg-green-500 hover:bg-green-600"
+              } text-white`}
             >
-              <Check size={16} />
+              {isAccepting ? <span className="animate-spin">...</span> : <Check size={16} />}
             </button>
             <button
               onClick={() => rejectRequest(connectionStatus.data.requestId)}
-              className={`rounded-full p-1 flex items-center justify-center bg-red-500 hover:bg-red-600 text-white`}
+              disabled={isAccepting || isRejecting}
+              className={`rounded-full p-1 flex items-center justify-center ${
+                isAccepting || isRejecting
+                  ? "bg-gray-400"
+                  : "bg-red-500 hover:bg-red-600"
+              } text-white`}
             >
-              <X size={16} />
+              {isRejecting ? <span className="animate-spin">...</span> : <X size={16} />}
             </button>
           </div>
         );
