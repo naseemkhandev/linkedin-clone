@@ -183,7 +183,7 @@ export const removeConnection = async (req, res, next) => {
 
 export const getConnectionStatus = async (req, res, next) => {
   try {
-    const { id: recipientId } = req.body;
+    const { id: recipientId } = req.query;
     const userId = req.user._id;
 
     const currentUser = req.user;

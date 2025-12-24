@@ -12,8 +12,9 @@ const RecommendedUsers = ({ user }) => {
     queryKey: ["connectionStatus", user._id],
     queryFn: () =>
       axiosInstance.get(`/connections/connection/status`, {
-        data: { id: user._id },
+        params: { id: user._id },
       }),
+    enabled: !!user._id,
   });
 
   const { mutate: sendConnectionRequest } = useMutation({
@@ -21,7 +22,8 @@ const RecommendedUsers = ({ user }) => {
       axiosInstance.post(`/connections/connection/request`, { id: userId }),
     onSuccess: () => {
       toast.success("Connection request sent successfully");
-      queryClient.invalidateQueries({
+      // Refetch the connection status to get the updated state
+      queryClient.refetchQueries({
         queryKey: ["connectionStatus", user._id],
       });
     },
@@ -35,8 +37,11 @@ const RecommendedUsers = ({ user }) => {
       axiosInstance.put(`/connections/connection/accept`, { id: requestId }),
     onSuccess: () => {
       toast.success("Connection request accepted");
-      queryClient.invalidateQueries({
+      queryClient.refetchQueries({
         queryKey: ["connectionStatus", user._id],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["connections"],
       });
     },
     onError: (error) => {
@@ -51,7 +56,7 @@ const RecommendedUsers = ({ user }) => {
       }),
     onSuccess: () => {
       toast.success("Connection request rejected");
-      queryClient.invalidateQueries({
+      queryClient.refetchQueries({
         queryKey: ["connectionStatus", user._id],
       });
     },

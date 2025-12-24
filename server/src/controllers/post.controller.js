@@ -117,7 +117,7 @@ export const postComment = async (req, res, next) => {
       });
 
       try {
-        const postUrl = config.clientUrl + "/post" + postId;
+        const postUrl = config.clientUrl + "/post/" + postId;
         await sendCommentNotificationEmail(
           post.author.email,
           post.author.name,
@@ -126,7 +126,7 @@ export const postComment = async (req, res, next) => {
           comment
         );
       } catch (error) {
-        next(error);
+        console.log("Email sending failed:", error);
       }
     }
 
