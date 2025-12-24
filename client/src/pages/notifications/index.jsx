@@ -13,6 +13,7 @@ import { Link } from "react-router-dom";
 
 import Sidebar from "../../components/common/sidebar";
 import axiosInstance from "../../lib/axios";
+import NotificationsLoadingSkeleton from "../../components/skeletons/NotificationsLoadingSkeleton";
 
 const NotificationsPage = () => {
   const { data: authUser } = useQuery({ queryKey: ["authUser"] });
@@ -130,7 +131,7 @@ const NotificationsPage = () => {
           <h1 className="text-2xl font-bold mb-6">Notifications</h1>
 
           {isPending ? (
-            <p>Loading notifications...</p>
+            <NotificationsLoadingSkeleton />
           ) : notifications && notifications?.length > 0 ? (
             <ul>
               {notifications.map((notification) => (

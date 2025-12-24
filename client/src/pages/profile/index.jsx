@@ -8,6 +8,7 @@ import ExperienceSection from "../../components/profile/ExperienceSection";
 import ProfileHeader from "../../components/profile/ProfileHeader";
 import SkillsSection from "../../components/profile/SkillsSection";
 import axiosInstance from "../../lib/axios";
+import ProfileLoadingSkeleton from "../../components/skeletons/ProfileLoadingSkeleton";
 
 const ProfilePage = () => {
   const { username } = useParams();
@@ -32,7 +33,9 @@ const ProfilePage = () => {
     },
   });
 
-  if (isPending || isUserProfileLoading) return null;
+  if (isPending || isUserProfileLoading) {
+    return <ProfileLoadingSkeleton />;
+  }
 
   const isOwnProfile = authUser.username === userProfile.data?.data.username;
   const userData = isOwnProfile ? authUser : userProfile.data?.data;

@@ -5,16 +5,17 @@ import Sidebar from "../../components/common/sidebar";
 import UserCard from "../../components/network/UserCard";
 import FriendRequest from "../../components/profile/FriendRequest";
 import axiosInstance from "../../lib/axios";
+import ConnectionRequestsLoadingSkeleton from "../../components/skeletons/ConnectionRequestsLoadingSkeleton";
 
 const NetworkPage = () => {
   const { data: user } = useQuery({ queryKey: ["authUser"] });
 
-  const { data: connectionRequests } = useQuery({
+  const { data: connectionRequests, isPending: isLoadingRequests } = useQuery({
     queryKey: ["connectionRequests"],
     queryFn: () => axiosInstance.get("/connections/requests"),
   });
 
-  const { data: connections } = useQuery({
+  const { data: connections, isPending: isLoadingConnections } = useQuery({
     queryKey: ["connections"],
     queryFn: () => axiosInstance.get("/connections/user"),
   });
@@ -28,7 +29,9 @@ const NetworkPage = () => {
         <div className="bg-secondary rounded-lg shadow p-6 mb-6">
           <h1 className="text-2xl font-bold mb-6">My Network</h1>
 
-          {connectionRequests?.data?.data?.length > 0 ? (
+          {isLoadingRequests ? (
+            <ConnectionRequestsLoadingSkeleton />
+          ) : connectionRequests?.data?.data?.length > 0 ? (
             <div className="mb-8">
               <h2 className="text-xl font-semibold mb-2">Connection Request</h2>
               <div className="space-y-4">
@@ -52,19 +55,48 @@ const NetworkPage = () => {
               </p>
             </div>
           )}
-          {connections?.data?.data?.length > 0 && (
+          {isLoadingConnections ? (
+            // Connections Loading Skeleton
             <div className="mb-8">
               <h2 className="text-xl font-semibold mb-4">My Connections</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {connections.data.data.map((connection) => (
-                  <UserCard
-                    key={connection._id}
-                    user={connection}
-                    isConnection={true}
-                  />
+                {[...Array(6)].map((_, i) => (
+                  <div
+                    key={i}
+                    className="border border-gray-200 rounded-lg p-4 space-y-3"
+                  >
+                    {/* User Avatar */}
+                    <div className="flex justify-center">
+                      <div className="skeleton h-16 w-16 rounded-full"></div>
+                    </div>
+
+                    {/* User Info */}
+                    <div className="space-y-2 text-center">
+                      <div className="skeleton h-4 w-24 rounded mx-auto"></div>
+                      <div className="skeleton h-3 w-32 rounded mx-auto"></div>
+                    </div>
+
+                    {/* Message Button */}
+                    <div className="skeleton h-8 w-full rounded"></div>
+                  </div>
                 ))}
               </div>
             </div>
+          ) : (
+            connections?.data?.data?.length > 0 && (
+              <div className="mb-8">
+                <h2 className="text-xl font-semibold mb-4">My Connections</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {connections.data.data.map((connection) => (
+                    <UserCard
+                      key={connection._id}
+                      user={connection}
+                      isConnection={true}
+                    />
+                  ))}
+                </div>
+              </div>
+            )
           )}
         </div>
       </div>
