@@ -8,7 +8,7 @@ import axiosInstance from "../../lib/axios";
 const RecommendedUsers = ({ user }) => {
   const queryClient = useQueryClient();
 
-  const { data: connectionStatus, isLoading } = useQuery({
+  const { data: connectionStatus, isPending } = useQuery({
     queryKey: ["connectionStatus", user._id],
     queryFn: () =>
       axiosInstance.get(`/connections/connection/status`, {
@@ -61,7 +61,7 @@ const RecommendedUsers = ({ user }) => {
   });
 
   const renderButton = () => {
-    if (isLoading) {
+    if (isPending) {
       return (
         <button
           className="px-3 py-1 rounded-full text-sm bg-gray-200 text-gray-500"

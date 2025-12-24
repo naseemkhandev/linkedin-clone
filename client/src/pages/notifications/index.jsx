@@ -19,7 +19,7 @@ const NotificationsPage = () => {
 
   const queryClient = useQueryClient();
 
-  const { data: notifications, isLoading } = useQuery({
+  const { data: notifications, isPending } = useQuery({
     queryKey: ["notifications"],
   });
 
@@ -129,7 +129,7 @@ const NotificationsPage = () => {
         <div className="bg-white rounded-lg shadow p-6">
           <h1 className="text-2xl font-bold mb-6">Notifications</h1>
 
-          {isLoading ? (
+          {isPending ? (
             <p>Loading notifications...</p>
           ) : notifications && notifications?.length > 0 ? (
             <ul>

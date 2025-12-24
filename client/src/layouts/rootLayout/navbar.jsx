@@ -9,7 +9,7 @@ const Navbar = () => {
   const queryClient = useQueryClient();
   const { data: authUser } = useQuery({ queryKey: ["authUser"] });
 
-  const { mutate: logoutMutation, isLoading: isLoggingOut } = useMutation({
+  const { mutate: logoutMutation, isPending: isLoggingOut } = useMutation({
     mutationFn: async () => await axiosInstance.post("/auth/logout"),
     onSuccess: () => {
       localStorage.removeItem("token");

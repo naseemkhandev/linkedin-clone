@@ -13,7 +13,7 @@ const Register = () => {
 
   const queryClient = useQueryClient();
 
-  const { mutate: registerMutation, isLoading } = useMutation({
+  const { mutate: registerMutation, isPending } = useMutation({
     mutationFn: async (data) => {
       const response = await axiosInstatnce.post("/auth/register", data);
       return response.data.data;
@@ -90,10 +90,10 @@ const Register = () => {
 
       <button
         type="submit"
-        disabled={isLoading}
+        disabled={isPending}
         className="btn btn-primary w-full text-white mt-4"
       >
-        {isLoading ? (
+        {isPending ? (
           <Loader className="size-5 animate-spin" />
         ) : (
           "Agree & Join"

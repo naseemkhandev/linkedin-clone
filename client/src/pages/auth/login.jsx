@@ -10,7 +10,7 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const { mutate: loginMutation, isLoading } = useMutation({
+  const { mutate: loginMutation, isPending } = useMutation({
     mutationFn: async (data) => {
       const response = await axiosInstance.post("/auth/login", data);
       return response.data.data;
@@ -63,7 +63,7 @@ const Login = () => {
       </label>
 
       <button type="submit" className="btn btn-primary w-full mt-4">
-        {isLoading ? <Loader className="size-5 animate-spin" /> : "Login"}
+        {isPending ? <Loader className="size-5 animate-spin" /> : "Login"}
       </button>
     </form>
   );

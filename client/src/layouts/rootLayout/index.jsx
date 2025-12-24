@@ -1,18 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { Navigate, Outlet } from "react-router-dom";
 
-import { Loader } from "lucide-react";
+import RootLayoutSkeleton from "../../components/skeletons/RootLayoutSkeleton";
 import Navbar from "./navbar";
 
 const RootLayout = () => {
-  const { data: authUser, isLoading } = useQuery({ queryKey: ["authUser"] });
+  const { data: authUser, isPending } = useQuery({ queryKey: ["authUser"] });
 
-  if (isLoading)
-    return (
-      <div className="h-screen flex justify-center items-center">
-        <Loader size="25" className="animate-spin" />
-      </div>
-    );
+  if (isPending) return <RootLayoutSkeleton />;
 
   return authUser ? (
     <div className="min-h-screen bg-base-100">

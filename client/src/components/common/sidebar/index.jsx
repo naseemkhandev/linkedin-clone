@@ -1,13 +1,13 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Bell, Home, LogOut, UserPlus } from "lucide-react";
+import { Bell, Home, Loader, LogOut, UserPlus } from "lucide-react";
+import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
 import axiosInstance from "../../../lib/axios";
-import toast from "react-hot-toast";
 
 const Sidebar = ({ user }) => {
   const queryClient = useQueryClient();
 
-  const { mutate: logoutMutation } = useMutation({
+  const { mutate: logoutMutation, isPending } = useMutation({
     mutationFn: async () => await axiosInstance.post("/auth/logout"),
     onSuccess: () => {
       localStorage.removeItem("token");
@@ -68,9 +68,19 @@ const Sidebar = ({ user }) => {
             <li>
               <p
                 className="flex items-center py-2 px-4 rounded-md hover:bg-primary hover:text-white transition-colors cursor-pointer"
+                disabled={isPending}
                 onClick={() => logoutMutation()}
               >
-                <LogOut className="mr-2" size={20} /> Logout
+                {isPending ? (
+                  <>
+                    <Loader className="mr-2 animate-spin" size={20} /> Logging
+                    out...
+                  </>
+                ) : (
+                  <>
+                    <LogOut className="mr-2" size={20} /> Logout
+                  </>
+                )}
               </p>
             </li>
           </ul>

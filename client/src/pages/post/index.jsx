@@ -9,12 +9,12 @@ const PostPage = () => {
   const { postId } = useParams();
   const { data: authUser } = useQuery({ queryKey: ["authUser"] });
 
-  const { data: post, isLoading } = useQuery({
+  const { data: post, isPending } = useQuery({
     queryKey: ["post", postId],
     queryFn: () => axiosInstance.get(`/posts/post/single/${postId}`),
   });
 
-  if (isLoading) return <div>Loading post...</div>;
+  if (isPending) return <div>Loading post...</div>;
   if (!post?.data.data) return <div>Post not found</div>;
 
   return (
