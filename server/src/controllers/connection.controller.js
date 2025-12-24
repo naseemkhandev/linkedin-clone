@@ -54,7 +54,9 @@ export const acceptConnectionRequest = async (req, res, next) => {
       return next(handleError(404, "Connection request not found!"));
 
     if (request.recipient._id.toString() !== userId.toString())
-      return next(handleError(401, "You are not authorized to accept this request"));
+      return next(
+        handleError(401, "You are not authorized to accept this request")
+      );
 
     if (request.status !== "pending")
       return next(

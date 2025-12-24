@@ -100,7 +100,11 @@ const RecommendedUsers = ({ user }) => {
                   : "bg-green-500 hover:bg-green-600"
               } text-white`}
             >
-              {isAccepting ? <span className="animate-spin">...</span> : <Check size={16} />}
+              {isAccepting ? (
+                <span className="animate-spin">...</span>
+              ) : (
+                <Check size={16} />
+              )}
             </button>
             <button
               onClick={() => rejectRequest(connectionStatus.data.requestId)}
@@ -111,7 +115,11 @@ const RecommendedUsers = ({ user }) => {
                   : "bg-red-500 hover:bg-red-600"
               } text-white`}
             >
-              {isRejecting ? <span className="animate-spin">...</span> : <X size={16} />}
+              {isRejecting ? (
+                <span className="animate-spin">...</span>
+              ) : (
+                <X size={16} />
+              )}
             </button>
           </div>
         );
